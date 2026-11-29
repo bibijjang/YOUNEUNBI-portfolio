@@ -630,7 +630,8 @@ body.is-locked{overflow:hidden}
   .contents__list.is-cols{columns:1}
   .contents__row span{font-size:11px}
   .contents__row em{display:none}
-  .contents__strip{grid-template-columns:repeat(3,1fr)}
+  .contents__strip{display:none}
+  .page--contents.is-sparse .contents__strip{display:grid;grid-template-columns:repeat(2,1fr)}
 
   .lb__meta{flex-direction:column;align-items:flex-start;gap:4px}
   .reader__brand{font-size:12px;letter-spacing:.12em}

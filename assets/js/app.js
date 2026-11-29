@@ -186,7 +186,7 @@
     const strip = `<div class="contents__strip">${stripItems.map(t => `
         <span class="contents__thumb"><img src="${thumb(t.id)}" alt="" loading="lazy"><em>${t.label}</em></span>`).join('')}</div>`;
 
-    return `<div class="page page--contents page--${side}">
+    return `<div class="page page--contents page--${side}${chs.length <= 2 ? ' is-sparse' : ''}">
       <p class="contents__sub">THE BOOKS · ${book.title}</p>
       <h2 class="contents__title">CONTENTS</h2>
       <div class="contents__list${cols ? ' is-cols' : ''}${dense ? ' is-dense' : ''}">${body.join('')}</div>
