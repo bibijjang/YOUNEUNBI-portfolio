@@ -149,7 +149,7 @@ ol,ul{list-style:none;padding:0;}
 .hero__cards{
   position:absolute;right:var(--gutter);top:50%;transform:translateY(-52%);
   display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,18px);
-  width:clamp(280px,29vw,420px);z-index:3;
+  width:clamp(260px,27vw,400px);z-index:3;
 }
 .pcard{
   position:relative;background:#F8F5EE;padding:6px 6px 22px;
