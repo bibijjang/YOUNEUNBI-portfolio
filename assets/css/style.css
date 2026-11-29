@@ -398,9 +398,10 @@ ol,ul{list-style:none;padding:0;}
 .spread{
   position:relative;display:grid;grid-template-columns:1fr 1fr;
   gap:clamp(16px,3vw,44px);max-width:1240px;margin:0 auto;
+  padding-top:clamp(26px,3vw,40px);
 }
 .spread::before{
-  content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;
+  content:"";position:absolute;left:50%;top:0;bottom:-6px;width:1px;
   background:repeating-linear-gradient(to bottom,var(--line) 0 4px,transparent 4px 9px);
 }
 .spread::after{
@@ -418,9 +419,9 @@ ol,ul{list-style:none;padding:0;}
 }
 .spread__page--l .spread__cap{padding:0 2px;}
 .spread__num{
-  position:absolute;top:clamp(-28px,-2.4vw,-14px);
+  position:absolute;top:0;
   font-family:var(--hand);font-weight:600;font-size:clamp(20px,2.4vw,30px);
-  color:var(--magenta);background:var(--white);padding:0 .12em;z-index:3;pointer-events:none;opacity:.94;
+  color:var(--magenta);z-index:3;pointer-events:none;
 }
 .spread__num--l{left:2px;transform:rotate(-5deg);}
 .spread__num--r{right:2px;transform:rotate(4deg);}
