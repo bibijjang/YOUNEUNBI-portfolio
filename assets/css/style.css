@@ -205,6 +205,8 @@ body.is-locked{overflow:hidden}
   background:#fff;padding:clamp(3px,.55vw,7px);
   box-shadow:0 8px 20px rgba(60,4,32,.32);
 }
+/* a landscape cover keeps its own ratio: the print shrink-wraps, magenta shows above and below */
+.tome__cover.is-land .tome__print{height:auto;aspect-ratio:var(--ar,1.5)}
 .tome__print img{
   width:100%;height:100%;object-fit:contain;object-position:center;
   background:#fff;
@@ -273,7 +275,7 @@ body.is-locked{overflow:hidden}
 .reader::before{
   content:"";position:absolute;inset:0;z-index:0;
   background-image:var(--noise);background-size:190px 190px;
-  opacity:.34;mix-blend-mode:multiply;pointer-events:none;
+  opacity:.26;mix-blend-mode:multiply;pointer-events:none;
 }
 .reader[hidden]{display:none}
 
@@ -467,7 +469,7 @@ body.is-locked{overflow:hidden}
 /* ─────────────────────────── LIGHTBOX ─────────────────────────── */
 .lb{
   position:fixed;inset:0;z-index:200;display:grid;place-items:center;
-  background:rgba(20,2,11,.96);color:#fff;
+  background:#0D0208;color:#fff;
 }
 .lb[hidden]{display:none}
 .lb::before{

@@ -34,19 +34,28 @@
   const bookChapters = book => book.sections.flatMap(s => s.chapters.map(chapterById)).filter(Boolean);
   const bookFrames   = book => bookChapters(book).reduce((n, c) => n + c.images.length, 0);
   const coverOf      = book => (bookChapters(book)[0] && bookChapters(book)[0].cover) || book.cover;
+  /* book.cover / chapter.cover hold an IMAGE id, not a chapter id */
+  function coverImage(book) {
+    const imgId = coverOf(book);
+    for (const c of bookChapters(book)) {
+      const found = c.images.find(i => i.id === imgId);
+      if (found) return found;
+    }
+    const first = bookChapters(book)[0];
+    return (first && first.images[0]) || { id: imgId, w: 2, h: 3 };
+  }
 
   /* ── shelf : six covers, two/three columns, never distorted ── */
   function renderShelf() {
     shelfGrid.innerHTML = DATA.books.map(book => {
-      const cover = chapterById(coverOf(book));
-      const img = (cover && cover.images[0]) || { w: 2, h: 3 };
+      const img = coverImage(book);
       return `
       <button class="tome" type="button" data-book="${book.id}" aria-label="${book.title} 책자 열기">
-        <span class="tome__cover">
+        <span class="tome__cover${img.w > img.h ? ' is-land' : ''}">
           <span class="tome__no">${book.index}</span>
           <span class="tome__plate">
-            <span class="tome__print">
-              <img src="${thumb(coverOf(book))}" alt="" width="${img.w}" height="${img.h}" loading="lazy" decoding="async">
+            <span class="tome__print" style="--ar:${(img.w / img.h).toFixed(4)}">
+              <img src="${thumb(img.id)}" alt="" width="${img.w}" height="${img.h}" loading="lazy" decoding="async">
               <i class="tape tape--tr" aria-hidden="true"></i>
             </span>
           </span>
