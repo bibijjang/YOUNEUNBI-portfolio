@@ -111,7 +111,11 @@
 
   function buildCards(pool) {
     if (!pool.length) return;
-    var picks = shuffle(pool.slice()).slice(0, 3);
+    var picks = [], seen = {};
+    shuffle(pool.slice()).forEach(function (id) {
+      var p = id.split('-')[0];
+      if (!seen[p] && picks.length < 3) { seen[p] = 1; picks.push(id); }
+    });
     var timers = [0, 1150, 2200];
     picks.forEach(function (startId, i) {
       var card = document.createElement('div');
@@ -135,6 +139,12 @@
           if (document.hidden) return;
           var next = poolCopy.shift();
           poolCopy.push(cur);
+          /* keep the collection names on screen different from each other */
+          var tries = 0;
+          while (tries++ < poolCopy.length && next.split('-')[0] === cur.split('-')[0]) {
+            poolCopy.push(next);
+            next = poolCopy.shift();
+          }
           cur = next;
           putCard(frame, cap, cur, i);
         }, 3000 + i * 260);
@@ -303,7 +313,7 @@
           if (Math.abs(off) < best) { best = Math.abs(off); nearest = j; }
         }
       }
-      if (els.reelNow) els.reelNow.textContent = pad(nearest + 1);
+      if (els.reelNow) els.reelNow.textContent = pad(k <= 0.001 ? 1 : nearest + 1);
     }
   }
 
