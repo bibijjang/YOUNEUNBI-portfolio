@@ -467,7 +467,6 @@ body.is-locked{overflow:hidden}
 .plate--solo.is-magenta .solo__note{color:var(--lemon)}
 .plate--solo.is-magenta .solo__note b{color:rgba(255,255,255,.82)}
 .plate--wide.is-magenta .wide{width:min(100%,860px)}
-.plate--wide.is-magenta .pola__meta{color:rgba(255,255,255,.62)}
 
 /* 2) staggered prints — different widths, heights and tilts */
 .trio{
