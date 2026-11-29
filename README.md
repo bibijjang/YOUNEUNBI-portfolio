@@ -6,30 +6,36 @@ GitHub Pages: https://bibijjang.github.io/YOUNEUNBI-portfolio/
 ## 구성
 
 1. **Hero** — 딥 마젠타 종이 질감 + 화이트 세리프 타이포 + 레몬 포인트 (사진 없음)
-2. **The Books** — 양장 책자 표지 6권 (`FASHION SHOW` · `LOOKBOOK` · `EDITORIAL` · `COMMERCIAL` · `EVENT & POP-UP` · `GUEST`)
-3. **Reader** — 표지를 누르면 CSS 3D로 표지가 넘어가며 책이 열림 → 첫 면 `CONTENTS` 목차 → 브랜드/행사 챕터만 화보처럼 펼침, 페이지 넘김(3D) · 모바일 스와이프
-4. **Lightbox** — 사진 클릭 시 원본 비율 그대로 확대, 좌우 넘기기
+2. **The Books** — 양장 책자 표지 6권 (`FASHION SHOW` · `LOOKBOOK` · `EDITORIAL` · `COMMERCIAL` · `EVENT & POP-UP` · `GUEST`). 표지에는 번호와 책자 이름만. 3열(데스크톱) / 2열(태블릿·모바일, 360px까지 2열 유지)
+3. **Reader** — 표지를 누르면 화이트 배경의 **세로 링 바인더**가 열림
+   - 맨 위: 마젠타 표지 페이지(제목 + 챕터 썸네일 8칸)
+   - 금속 링 4개
+   - `CONTENTS` 목차 — 브랜드/행사명을 누르면 해당 챕터로 부드럽게 스크롤
+   - 그 아래로 챕터가 위→아래로 계속 이어지고, 챕터 사이마다 링 4개
+4. **Plates** — 폴라로이드 프레임(흰 테두리 + 하단 여백 프레임 번호) · 바인더 클립 · 레몬 테이프. 사진 클릭 시 원본 비율 확대(라이트박스)
 5. **Contact** — 이메일 · 인스타그램 푸터 (레이트 카드 없음)
 
 ## 구조
 
 ```
-index.html                    히어로 · 책장 · 리더(책자) · 라이트박스 마크업
-assets/css/style.css          디자인 토큰(마젠타/화이트/레몬) · 종이 질감 · 표지 · 페이지 · 넘김 애니메이션
-assets/js/app.js              archive.json 로딩 · 책장 렌더 · 페이지 조판(가로/세로 분리) · 3D 넘김 · 라이트박스
+index.html                    히어로 · 책장 · 링바인더 리더 · 라이트박스 마크업 + 링 SVG 정의
+assets/css/style.css          디자인 토큰(마젠타/화이트/레몬) · 종이 질감 · 표지 · 폴라로이드 · 링 바인더
+assets/js/app.js              archive.json 로딩 · 책장 렌더 · 챕터/블록 조판 · 목차 점프 · 라이트박스
 assets/data/archive.json      books(6) → sections → chapters(38) → images(456)
 assets/images/view/           라이트박스용 1500px WebP
-assets/images/thumb/          페이지·표지용 640px WebP
+assets/images/thumb/          표지·폴라로이드용 640px WebP
 assets/fonts/                 Instrument Serif (woff2)
 ```
 
 ## 조판 규칙
 
-- 모든 사진은 원본 비율 유지, 크롭 0 (자바스크립트가 칸 크기에 맞춰 인쇄물 크기를 정확히 계산).
-- 세로형(`h >= w`)과 가로형(`w > h`)은 같은 페이지에 섞지 않음.
-  - 세로형: 1컷 / 2컷 / 2×2 4컷
+- 사진은 원본 비율 유지, 크롭 0. 표지는 `object-fit: contain`, 본문은 `width:100%; height:auto`.
+- 세로형(`h >= w`)과 가로형(`w > h`)은 같은 블록에 섞지 않음.
+  - 세로형: 1컷(단독) / 2컷 / 3컷(모바일에서는 2+1 중앙 정렬)
   - 가로형: 단독 와이드 1컷 / 상하 2단
-- 레몬 마스킹테이프는 사진 위(z-index)에서 사진 윗변 경계에 걸쳐 붙음.
+- 폴라로이드 프레임 하단 여백 오른쪽에 프레임 번호, 흰 테두리에 살짝 기울기.
+- 레몬 테이프는 사진 프레임 윗변에, 바인더 클립은 프레임 왼쪽 위 모서리에 얹힘.
+- 본문에 설명 문구 없음 — 브랜드명 + 작은 챕터 번호만.
 
 ## 수정 방법
 

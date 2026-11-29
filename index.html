@@ -22,6 +22,25 @@
 </head>
 <body>
 
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <defs>
+    <linearGradient id="ringMetal" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0" stop-color="#F7F8FA"/>
+      <stop offset=".22" stop-color="#C6CBD2"/>
+      <stop offset=".46" stop-color="#8B929C"/>
+      <stop offset=".68" stop-color="#DDE1E6"/>
+      <stop offset="1" stop-color="#959CA7"/>
+    </linearGradient>
+    <g id="ringShape">
+      <ellipse cx="22" cy="29" rx="12" ry="21" fill="none" stroke="rgba(60,42,52,.16)" stroke-width="9"/>
+      <ellipse cx="22" cy="9" rx="5.5" ry="3.6" fill="rgba(56,40,50,.42)"/>
+      <ellipse cx="22" cy="49" rx="5.5" ry="3.6" fill="rgba(56,40,50,.32)"/>
+      <ellipse cx="22" cy="29" rx="12" ry="21" fill="none" stroke="url(#ringMetal)" stroke-width="6.4"/>
+      <ellipse cx="22" cy="29" rx="12" ry="21" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.1" stroke-dasharray="22 118" stroke-dashoffset="16"/>
+    </g>
+  </defs>
+</svg>
+
 <a class="skip" href="#books">책자 목록으로 바로가기</a>
 
 <main id="top">
@@ -47,8 +66,6 @@
         <p class="hero__oval">photographer&nbsp;·&nbsp;윤은비</p>
       </div>
 
-      <p class="hero__lede">패션쇼 · 룩북 · 에디토리얼 · 브랜드 행사<br class="hero__br">촬영 아카이브를 여섯 권의 책자로 엮었습니다.</p>
-
       <a class="hero__cta" href="#books">
         <span>OPEN THE BOOKS</span>
         <span class="hero__cta-ico" aria-hidden="true">↓</span>
@@ -68,16 +85,8 @@
   </section>
 
   <!-- ───────── THE BOOKS ───────── -->
-  <section class="shelf" id="books" aria-labelledby="shelfTitle">
-    <header class="shelf__head">
-      <p class="shelf__eyebrow">01 — THE BOOKS</p>
-      <h2 class="shelf__title" id="shelfTitle">여섯 권의 책자<span aria-hidden="true">✦</span></h2>
-      <p class="shelf__note">표지를 누르면 책이 열립니다 — 표지가 넘어가고, 첫 면은 <b>CONTENTS</b> 목차예요.</p>
-    </header>
-
+  <section class="shelf" id="books" aria-label="책자 목록">
     <div class="shelf__grid" id="shelfGrid"></div>
-
-    <p class="shelf__hint">✦ CLICK A COVER TO OPEN &nbsp;·&nbsp; 목차에서 브랜드를 고르면 그 브랜드 사진만 펼쳐집니다</p>
   </section>
 
   <!-- ───────── CONTACT ───────── -->
@@ -90,34 +99,16 @@
 
 </main>
 
-<!-- ───────── READER : book spread ───────── -->
+<!-- ───────── READER : vertical ring binder ───────── -->
 <section class="reader" id="reader" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="책자 보기">
   <div class="reader__bar">
     <button class="rbtn" id="readerContents" type="button">CONTENTS</button>
-    <p class="reader__brand"><span id="readerBook">FASHION SHOW</span></p>
+    <p class="reader__now" id="readerNow">FASHION SHOW</p>
     <button class="rbtn" id="readerClose" type="button">CLOSE <span aria-hidden="true">✕</span></button>
   </div>
 
-  <div class="reader__stage" id="readerStage">
-    <div class="book" id="book">
-      <div class="book__board" aria-hidden="true"></div>
-      <div class="book__slots">
-        <div class="slot slot--l" id="slotL"></div>
-        <div class="slot slot--r" id="slotR"></div>
-        <div class="book__gutter" id="bookGutter" aria-hidden="true"></div>
-      </div>
-
-      <div class="book__cover" id="bookCover" aria-hidden="true">
-        <div class="cover__face cover__face--front" id="coverFront"></div>
-        <div class="cover__face cover__face--back"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reader__nav">
-    <button class="rnav" id="pagePrev" type="button"><span aria-hidden="true">‹</span> PREV</button>
-    <p class="reader__meta"><span id="pageNow">01</span> <i>/</i> <span id="pageTotal">24</span></p>
-    <button class="rnav" id="pageNext" type="button">NEXT <span aria-hidden="true">›</span></button>
+  <div class="reader__scroll" id="readerScroll">
+    <div class="reader__book" id="readerBook"></div>
   </div>
 </section>
 
