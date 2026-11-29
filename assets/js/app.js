@@ -51,8 +51,10 @@
         <span class="tome__cover">
           <span class="tome__num"><span>${book.index} <i>✦</i> ${book.title.split(' ')[0]}</span></span>
           <span class="tome__plate">
-            <img src="${thumb(cover)}" alt="" width="480" height="640" loading="lazy" decoding="async">
-            <i class="tape tape--tr" aria-hidden="true"></i>
+            <span class="tome__frame">
+              <img src="${thumb(cover)}" alt="" width="480" height="640" loading="lazy" decoding="async">
+              <i class="tape tape--tr" aria-hidden="true"></i>
+            </span>
           </span>
           <span class="tome__title">${book.title}</span>
           <span class="tome__sub">${book.subtitle}</span>
