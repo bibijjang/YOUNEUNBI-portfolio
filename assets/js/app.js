@@ -65,46 +65,13 @@
     }).join('');
   }
 
-  /* ── layout : photo blocks, portrait and landscape never mixed ── */
-  function chunk(list, pattern) {
-    const out = [];
-    let i = 0, p = 0;
-    while (i < list.length) {
-      const size = Math.min(pattern[p % pattern.length], list.length - i);
-      out.push(list.slice(i, i + size));
-      i += size; p++;
-    }
-    return out;
-  }
-
-  function blocksForChapter(chapter) {
-    const blocks = [];
-    const imgs = chapter.images;
-    let i = 0;
-    while (i < imgs.length) {
-      const land = imgs[i].w > imgs[i].h;
-      let j = i;
-      while (j < imgs.length && (imgs[j].w > imgs[j].h) === land) j++;
-      const run = imgs.slice(i, j);
-      if (land) {
-        chunk(run, [1, 2, 1, 2]).forEach(g => {
-          blocks.push({ type: g.length === 1 ? 'wide' : 'wide2', images: g });
-        });
-      } else {
-        chunk(run, [1, 2, 1, 3, 2, 2]).forEach(g => {
-          blocks.push({
-            type: g.length === 1 ? 'single' : g.length === 2 ? 'duo' : g.length === 3 ? 'trio' : 'quad',
-            images: g
-          });
-        });
-      }
-      i = j;
-    }
-    return blocks;
-  }
-
-  const ROT = [-1.2, 1.0, -0.8, 1.3, -0.5, 0.7];
-  const DY  = [-4, 5, -3, 4, -6, 3];
+  /* ── layout : folder-version editorial plates ─────────────────
+     solo (white air) → solo on magenta → staggered trio →
+     two-page spread → landscape only as a wide print or two stacked.
+     Portrait and landscape never share a plate. ── */
+  const ST_ROT = [-1.9, 1.2, -0.8, 1.5, -1.2, 0.9];
+  const ST_Y   = [26, -14, 40, -8, 22, -18];
+  const ST_W   = [30, 34, 28];
 
   const CLIP = `<svg class="clip" viewBox="0 0 64 84" aria-hidden="true" focusable="false">
       <defs><linearGradient id="clipBody" x1="0" y1="0" x2="1" y2="0">
@@ -116,30 +83,146 @@
       <path d="M44 44 56 66l4 12" fill="none" stroke="#d3d6db" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
 
+  /* one photo = one polaroid print; it carries only the brand and its frame number */
   function pola(img, chapter, idx, opts) {
-    const n = idx;
-    const rot = ROT[n % ROT.length];
-    const dy  = DY[n % DY.length] * (opts && opts.flat ? 0.4 : 1);
-    return `<figure class="pola" data-ch="${chapter.id}" data-idx="${n}"
-        style="--rot:${rot}deg;--dy:${dy}px">
+    const o = opts || {};
+    const style = ['--rot:' + (o.rot || 0) + 'deg'];
+    if (o.w)   style.push('--w:' + o.w + '%');
+    if (o.y)   style.push('--dy:' + o.y + 'px');
+    return `<figure class="pola${o.cls ? ' ' + o.cls : ''}" data-ch="${chapter.id}" data-idx="${idx}"
+        style="${style.join(';')}">
       <span class="pola__frame">
         <img src="${thumb(img.id)}" alt="${chapter.title} 사진" width="${img.w}" height="${img.h}"
-             loading="${opts && opts.eager ? 'eager' : 'lazy'}" decoding="async">
-        <span class="pola__no">${pad(n + 1)}</span>
-        ${opts && opts.tape ? '<i class="tape tape--top" aria-hidden="true"></i>' : ''}
+             loading="${o.eager ? 'eager' : 'lazy'}" decoding="async">
+        ${o.noMeta ? '' : `<span class="pola__meta"><i>${chapter.title}</i><b>${pad(idx + 1)}</b></span>`}
+        ${o.tape ? '<i class="tape tape--top" aria-hidden="true"></i>' : ''}
       </span>
-      ${opts && opts.clip ? CLIP : ''}
+      ${o.clip ? CLIP : ''}
     </figure>`;
   }
 
-  function blockHTML(block, chapter, blockIndex, eagerAll) {
-    const cells = block.images.map((img, k) => {
-      const idx = chapter.images.findIndex(x => x.id === img.id);
-      const tape = (blockIndex + k) % 3 === 0;
-      const clip = !tape && (block.type === 'duo' || block.type === 'single') && (blockIndex + k) % 4 === 2;
-      return pola(img, chapter, idx, { tape, clip, eager: eagerAll && blockIndex < 2 });
-    }).join('');
-    return `<div class="block block--${block.type}"><div class="block__grid">${cells}</div></div>`;
+  /* 1) a single print with air around it — every other one on a magenta page */
+  function soloPlate(chapter, img, idx, magenta, eager) {
+    return `<section class="plate plate--solo${magenta ? ' is-magenta' : ''}">
+      <div class="solo">
+        ${pola(img, chapter, idx, { cls: 'solo__print', tape: true, clip: magenta, rot: -1.3, eager, noMeta: true })}
+        <div class="solo__note">
+          <b>${chapter.title}</b>
+          <span class="solo__n">${pad(idx + 1)}</span>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  /* 2) three prints, staggered widths and heights — the polaroid wall */
+  function trioPlate(chapter, imgs, start, eager) {
+    const items = imgs.map((img, k) => pola(img, chapter, start + k, {
+      cls: 'pola--stagger',
+      w: ST_W[k % ST_W.length],
+      rot: ST_ROT[k % ST_ROT.length],
+      y: ST_Y[k % ST_Y.length],
+      eager: eager && k === 0
+    })).join('');
+    return `<section class="plate plate--trio"><div class="trio">${items}</div></section>`;
+  }
+
+  /* two prints, offset the same way, when only two are left */
+  function duoPlate(chapter, imgs, start, eager) {
+    const items = imgs.map((img, k) => pola(img, chapter, start + k, {
+      cls: 'pola--stagger',
+      w: k ? 42 : 46,
+      rot: k ? 1.1 : -1.5,
+      y: k ? -12 : 18,
+      eager: eager && k === 0
+    })).join('');
+    return `<section class="plate plate--trio is-duo"><div class="trio">${items}</div></section>`;
+  }
+
+  /* 3) the spread : one big print, then the rest on the facing page */
+  function spreadPlate(chapter, imgs, start, eager) {
+    const big = imgs[0];
+    const side = imgs.slice(1).map((img, k) => pola(img, chapter, start + 1 + k, {
+      rot: k % 2 ? 1.1 : -0.9,
+      y: k % 2 ? 10 : -8
+    })).join('');
+    return `<section class="plate plate--spread">
+      <div class="spread">
+        <div class="spread__page spread__page--l">
+          ${pola(big, chapter, start, { cls: 'spread__big', tape: true, eager })}
+        </div>
+        <div class="spread__page spread__page--r">
+          <div class="spread__side">${side}</div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  /* 4) landscape : a wide print on its own, or two stacked — never a portrait cell */
+  function widePlate(chapter, img, idx, eager, magenta) {
+    return `<section class="plate plate--wide${magenta ? ' is-magenta' : ''}">
+      <div class="wide">${pola(img, chapter, idx, { cls: 'wide__print', eager, tape: !!magenta })}</div>
+    </section>`;
+  }
+
+  function wide2Plate(chapter, imgs, start, eager) {
+    const items = imgs.map((img, k) => pola(img, chapter, start + k, {
+      cls: 'wide__print', eager: eager && k === 0
+    })).join('');
+    return `<section class="plate plate--wide is-stack"><div class="wide wide--stack">${items}</div></section>`;
+  }
+
+  /* the rhythm of a chapter, walked over its own image order */
+  function platesForChapter(chapter, eagerAll) {
+    const imgs = chapter.images;
+    const out = [];
+    let i = 0, k = 0, soloCount = 0;
+    const cycle = ['solo', 'spread', 'trio', 'spread'];
+
+    while (i < imgs.length) {
+      const land = imgs[i].w > imgs[i].h;
+
+      if (land) {
+        let j = i;
+        while (j < imgs.length && imgs[j].w > imgs[j].h) j++;
+        let p = 0, wideSingle = 0;
+        const run = j - i;
+        while (p < run) {
+          const n = Math.min(p % 2 === 0 ? 1 : 2, run - p);
+          if (n === 1) {
+            out.push(widePlate(chapter, imgs[i + p], i + p, eagerAll && i + p < 2, wideSingle % 3 === 1));
+            wideSingle++;
+          }
+          else out.push(wide2Plate(chapter, imgs.slice(i + p, i + p + n), i + p, eagerAll && i + p < 2));
+          p += n;
+        }
+        i = j;
+        continue;
+      }
+
+      let j = i;
+      while (j < imgs.length && !(imgs[j].w > imgs[j].h)) j++;
+      const left = j - i;
+      const type = cycle[k % cycle.length];
+      const eager = eagerAll && i < 2;
+      k++;
+
+      if (left === 1 || type === 'solo') {
+        out.push(soloPlate(chapter, imgs[i], i, soloCount % 2 === 1, eager));
+        soloCount++;
+        i += 1;
+      } else if (type === 'trio') {
+        const n = Math.min(3, left);
+        out.push(n === 2
+          ? duoPlate(chapter, imgs.slice(i, i + n), i, eager)
+          : trioPlate(chapter, imgs.slice(i, i + n), i, eager));
+        i += n;
+      } else {
+        const n = Math.min(3, left);
+        out.push(spreadPlate(chapter, imgs.slice(i, i + n), i, eager));
+        i += n;
+      }
+    }
+    return out.join('');
   }
 
   /* ── sheets ───────────────────────────────────────────── */
@@ -182,8 +265,7 @@
   }
 
   function chapterSheet(book, chapter, chIdx, sectionMark, eagerAll) {
-    const blocks = blocksForChapter(chapter);
-    const body = blocks.map((b, i) => blockHTML(b, chapter, i, eagerAll)).join('');
+    const body = platesForChapter(chapter, eagerAll);
     const mark = sectionMark ? `<p class="chap__sec">${sectionMark}</p>` : '';
     return `<article class="sheet sheet--chapter" id="ch-${chapter.id}" data-chapter="${chapter.id}">
       ${mark}

@@ -422,41 +422,105 @@ body.is-locked{overflow:hidden}
   color:var(--ink-soft);opacity:.65;white-space:nowrap;
 }
 
-/* — photo blocks : wide margins, polaroid rhythm — */
-.block{display:block;padding:clamp(26px,4.6vw,58px) 0}
-.block:first-of-type{padding-top:clamp(20px,3.2vw,40px)}
-.block:last-child{padding-bottom:clamp(18px,2.6vw,34px)}
-.block__grid{
-  display:grid;justify-items:center;align-items:center;
-  gap:clamp(12px,2.4vw,32px);
+/* — plates : the folder-version editorial rhythm — */
+.plate{position:relative;padding:clamp(28px,4.8vw,62px) 0}
+.plate:first-of-type{padding-top:clamp(20px,3.2vw,40px)}
+.plate:last-child{padding-bottom:clamp(16px,2.4vw,28px)}
+
+/* 1) solo — one print, a lot of air, brand + frame number on the facing page */
+.solo{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  align-items:center;gap:clamp(22px,4vw,60px);
+  min-height:min(56vh,540px);
 }
-.block--single .block__grid{grid-template-columns:minmax(0,1fr);max-width:min(100%,420px);margin:0 auto}
-.block--duo .block__grid{grid-template-columns:1fr 1fr;max-width:min(100%,860px);margin:0 auto}
-.block--trio .block__grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:min(100%,960px);margin:0 auto;gap:clamp(8px,1.6vw,24px)}
-.block--quad .block__grid{grid-template-columns:1fr 1fr;max-width:min(100%,700px);margin:0 auto}
-.block--wide .block__grid{grid-template-columns:minmax(0,1fr);max-width:min(100%,960px);margin:0 auto}
-.block--wide2 .block__grid{grid-template-columns:minmax(0,1fr);max-width:min(100%,700px);margin:0 auto}
+.solo__print{position:relative;justify-self:center;width:min(100%,500px)}
+.solo__note{
+  display:flex;flex-direction:column;align-items:flex-start;gap:clamp(6px,1vw,10px);
+  font-family:var(--serif);color:var(--magenta);
+}
+.solo__note b{
+  font-family:var(--sans);font-weight:600;font-size:clamp(8.5px,.95vw,10px);
+  letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft);
+}
+.solo__n{
+  position:relative;font-size:clamp(30px,3.4vw,42px);line-height:1;letter-spacing:.02em;
+  padding-top:clamp(6px,1vw,10px);
+}
+.solo__n::before{
+  content:"";position:absolute;left:0;top:0;width:clamp(22px,2.4vw,32px);height:1px;background:currentColor;opacity:.45;
+}
+
+/* a single print on a magenta page — the wall from the folder version */
+.plate.is-magenta{
+  margin-inline:calc(-1 * clamp(16px,3.6vw,50px));
+  padding:clamp(38px,6vw,76px) clamp(22px,4.4vw,58px);
+  background:
+    radial-gradient(120% 80% at 22% 0%,rgba(255,255,255,.13),transparent 58%),
+    linear-gradient(152deg,#C8106E,#B81265 56%,#9C0F55);
+  color:#fff;isolation:isolate;
+}
+.plate.is-magenta::before{
+  content:"";position:absolute;inset:0;z-index:-1;background-image:var(--noise);
+  background-size:190px 190px;opacity:.24;mix-blend-mode:overlay;pointer-events:none;
+}
+.plate--solo.is-magenta .solo{min-height:min(52vh,500px)}
+.plate--solo.is-magenta .solo__note{color:var(--lemon)}
+.plate--solo.is-magenta .solo__note b{color:rgba(255,255,255,.82)}
+.plate--wide.is-magenta .wide{width:min(100%,860px)}
+.plate--wide.is-magenta .pola__meta{color:rgba(255,255,255,.62)}
+
+/* 2) staggered prints — different widths, heights and tilts */
+.trio{
+  display:flex;align-items:flex-start;justify-content:center;
+  gap:clamp(12px,3vw,44px);
+}
+
+/* 3) the spread — one big print, the rest on the facing page */
+.spread{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(16px,3vw,44px);align-items:center}
+.spread__page{position:relative;min-width:0}
+.spread__big{width:100%}
+.spread__side{display:flex;flex-direction:column;gap:clamp(12px,2vw,26px)}
+.spread__side .pola{width:100%}
+.spread__page--r{
+  border-left:1px dashed rgba(26,16,21,.16);
+  padding-left:clamp(14px,2.4vw,34px);
+}
+.spread__page--r::before{
+  content:"✦";position:absolute;left:-4.5px;top:50%;transform:translateY(-50%);
+  background:#fff;color:var(--magenta);font-size:9px;line-height:1;padding:7px 0;
+}
+
+/* 4) landscape — a wide print of its own, or two stacked */
+.wide{width:min(100%,920px);margin:0 auto}
+.wide--stack{display:grid;gap:clamp(14px,2.4vw,30px)}
+.wide__print{width:100%}
 
 /* — polaroid print — */
 .pola{
-  position:relative;width:100%;cursor:zoom-in;
+  position:relative;display:block;width:100%;cursor:zoom-in;
   transform:rotate(var(--rot,0deg)) translateY(var(--dy,0px));
   transition:transform .55s var(--ease),z-index 0s;
 }
 .pola__frame{
   position:relative;display:block;background:#fff;
-  padding:clamp(6px,.95vw,11px) clamp(6px,.95vw,11px) clamp(20px,3vw,38px);
-  box-shadow:0 12px 28px -12px rgba(60,4,32,.34),0 2px 4px rgba(60,4,32,.09);
+  padding:clamp(6px,.9vw,10px) clamp(6px,.9vw,10px) clamp(18px,2.6vw,32px);
+  box-shadow:0 12px 28px -12px rgba(60,4,32,.3),0 2px 4px rgba(60,4,32,.08);
 }
 .pola__frame img{display:block;width:100%;height:auto;background:#f3eff1}
-.pola__no{
-  position:absolute;right:clamp(7px,1vw,12px);bottom:clamp(5px,.9vw,10px);
-  font-family:var(--serif);font-size:clamp(8px,.85vw,10px);letter-spacing:.16em;
+.wide__print .pola__frame{padding-bottom:clamp(14px,2vw,22px)}
+.pola__meta{
+  position:absolute;left:clamp(7px,1vw,12px);right:clamp(7px,1vw,12px);bottom:clamp(3px,.7vw,8px);
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-size:clamp(6.5px,.72vw,8.5px);letter-spacing:.16em;text-transform:uppercase;
   color:rgba(26,16,21,.42);
 }
-.pola:hover{transform:rotate(0deg) translateY(-4px) scale(1.012);z-index:4}
-.pola:hover .pola__frame{box-shadow:0 20px 40px -14px rgba(60,4,32,.4),0 3px 6px rgba(60,4,32,.12)}
+.pola__meta i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pola__meta b{font-weight:400;flex:none}
+.pola:hover{transform:rotate(0deg) translateY(calc(var(--dy,0px) - 4px)) scale(1.012);z-index:4}
+.pola:hover .pola__frame{box-shadow:0 20px 40px -14px rgba(60,4,32,.38),0 3px 6px rgba(60,4,32,.11)}
 .pola:focus-visible{outline:2px solid var(--magenta);outline-offset:6px}
+/* staggered prints take their width from the plate, not the column */
+.pola--stagger{flex:0 0 auto;width:var(--w,30%)}
 
 /* — binder clip — */
 .clip{
@@ -527,12 +591,29 @@ body.is-locked{overflow:hidden}
   .contents__body.is-two{grid-template-columns:1fr;gap:0}
   .contents__title{font-size:clamp(30px,10vw,44px)}
 
-  .block{padding:22px 0}
-  .block__grid{gap:10px}
-  .block--trio .block__grid{grid-template-columns:1fr 1fr;gap:10px}
-  .block--trio .block__grid>.pola:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:56%}
+  .plate{padding:22px 0}
+  .plate.is-magenta{margin-inline:-14px;padding:32px 16px 36px}
+  .solo{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:0;gap:16px}
+  .solo__print{width:min(86%,340px)}
+  .solo__note{align-items:center}
+  .solo__n{font-size:30px}
+  .plate--solo.is-magenta .solo{min-height:0}
+
+  .trio{flex-direction:column;align-items:center;gap:20px}
+  .pola--stagger{width:min(76%,320px)}
+  .trio>.pola--stagger:nth-child(1){align-self:flex-start;margin-left:3%}
+  .trio>.pola--stagger:nth-child(2){align-self:flex-end;margin-right:3%}
+  .trio>.pola--stagger:nth-child(3){align-self:center}
+
+  .spread{grid-template-columns:1fr;gap:20px}
+  .spread__page--r{border-left:0;border-top:1px dashed rgba(26,16,21,.16);padding-left:0;padding-top:18px}
+  .spread__page--r::before{left:50%;top:-4.5px;transform:translateX(-50%);padding:0 7px}
+  .spread__side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  .wide{width:100%}
   .pola__frame{padding:5px 5px 20px}
-  .pola__no{font-size:8px;bottom:5px;right:7px}
+  .wide__print .pola__frame{padding-bottom:16px}
+  .pola__meta{font-size:7px;bottom:4px}
 
   .rings{gap:clamp(38px,14vw,80px);height:42px;margin:-16px 0}
   .rings .ring{width:26px}
@@ -542,7 +623,6 @@ body.is-locked{overflow:hidden}
 @media (max-width:420px){
   .tome__cover{padding-left:14px;padding-right:8px;padding-top:8px;padding-bottom:10px}
   .tome__name{font-size:12.5px}
-  .block--trio .block__grid{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
