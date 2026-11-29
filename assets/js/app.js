@@ -187,7 +187,9 @@
         let p = 0, wideSingle = 0;
         const run = j - i;
         while (p < run) {
-          const n = Math.min(p % 2 === 0 ? 1 : 2, run - p);
+          let n = p % 2 === 0 ? 1 : 2;
+          if (run - p <= 2) n = run - p;
+          n = Math.min(n, run - p);
           if (n === 1) {
             out.push(widePlate(chapter, imgs[i + p], i + p, eagerAll && i + p < 2, wideSingle % 3 === 1));
             wideSingle++;
@@ -206,20 +208,24 @@
       const eager = eagerAll && i < 2;
       k++;
 
-      if (left === 1 || type === 'solo') {
+      if (left === 1) {
+        out.push(soloPlate(chapter, imgs[i], i, soloCount % 2 === 1, eager));
+        soloCount++;
+        i += 1;
+      } else if (left === 2) {
+        /* a pair never becomes two lonely solos */
+        out.push(duoPlate(chapter, imgs.slice(i, i + 2), i, eager));
+        i += 2;
+      } else if (type === 'solo') {
         out.push(soloPlate(chapter, imgs[i], i, soloCount % 2 === 1, eager));
         soloCount++;
         i += 1;
       } else if (type === 'trio') {
-        const n = Math.min(3, left);
-        out.push(n === 2
-          ? duoPlate(chapter, imgs.slice(i, i + n), i, eager)
-          : trioPlate(chapter, imgs.slice(i, i + n), i, eager));
-        i += n;
+        out.push(trioPlate(chapter, imgs.slice(i, i + 3), i, eager));
+        i += 3;
       } else {
-        const n = Math.min(3, left);
-        out.push(spreadPlate(chapter, imgs.slice(i, i + n), i, eager));
-        i += n;
+        out.push(spreadPlate(chapter, imgs.slice(i, i + 3), i, eager));
+        i += 3;
       }
     }
     return out.join('');
