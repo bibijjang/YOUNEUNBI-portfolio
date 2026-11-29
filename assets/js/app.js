@@ -6,7 +6,7 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var clamp = function (v, a, b) { return Math.min(b, Math.max(a === undefined ? 0 : a, v)); };
+  var clamp = function (v, a, b) { if (a === undefined) a = 0; if (b === undefined) b = 1; return Math.min(b, Math.max(a, v)); };
   var range = function (v, a, b) { return clamp((v - a) / (b - a)); };
 
   var DATA = null;
@@ -291,7 +291,7 @@
       if (!reduced) els.reelTrack.style.transform = 'translate3d(' + (-k * reel.travel).toFixed(2) + 'px,0,0)';
       if (els.reelBar) els.reelBar.style.transform = 'scaleX(' + k.toFixed(3) + ')';
       var nearest = 0;
-      if (!reduced && k > 0 && k < 1) {
+      if (reel.cards.length) {
         var focus = reel.vw * 0.55, best = Infinity;
         for (var j = 0; j < reel.cards.length; j++) {
           var r = reel.cards[j].getBoundingClientRect();
