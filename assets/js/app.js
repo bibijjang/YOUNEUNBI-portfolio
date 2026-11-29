@@ -383,10 +383,10 @@
     var s1 = a.images[0], s2 = a.images[1] || s1, s3 = a.images[2] || s2;
     spread.innerHTML =
       '<div class="spread__main">' +
-        '<svg class="spread__clip" viewBox="0 0 40 64" fill="none" aria-hidden="true">' +
-          '<path d="M13 20V11a7 7 0 0 1 14 0v9" stroke="#A8A196" stroke-width="1.4"/>' +
-          '<rect x="8" y="19" width="24" height="28" rx="2.5" fill="#161210"/>' +
-          '<path d="M10 47v7a10 10 0 0 0 20 0v-7" stroke="#A8A196" stroke-width="1.4"/>' +
+        '<svg class="spread__clip" viewBox="0 0 30 56" fill="none" aria-hidden="true">' +
+          '<path d="M9.5 19V9.5a5.5 5.5 0 0 1 11 0V19" stroke="#A8A196" stroke-width="1.6"/>' +
+          '<rect x="4" y="18" width="22" height="21" rx="2.5" fill="#161210"/>' +
+          '<path d="M7.5 39v7.5a7.5 7.5 0 0 0 15 0V39" stroke="#A8A196" stroke-width="1.6"/>' +
         '</svg><span class="spread__tape"></span>' +
         '<img src="assets/images/view/' + s1.id + '.webp" alt="' + a.title + ' 대표 컷" loading="lazy" decoding="async">' +
       '</div>' +

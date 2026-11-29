@@ -348,12 +348,12 @@ ol,ul{list-style:none;padding:0;}
 /* magazine spread at the top of an album */
 .spread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(10px,1.6vw,26px);margin-bottom:clamp(26px,3.4vw,48px);height:clamp(300px,54svh,540px);}
 .spread__main{position:relative;background:#FBF8F1;border:1px solid var(--paper-edge);min-width:0;min-height:0;}
-.spread__main img{position:absolute;inset:9px;width:auto;height:auto;object-fit:contain;}
+.spread__main img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:contain;}
 .spread__clip{position:absolute;left:-9px;top:-16px;width:22px;height:56px;z-index:3;}
 .spread__tape{position:absolute;right:14%;top:-10px;width:58px;height:18px;background:var(--tape);transform:rotate(-1.4deg);box-shadow:0 1px 2px rgba(0,0,0,.1);z-index:3;}
 .spread__side{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:clamp(8px,1.2vw,16px);min-height:0;height:100%;}
 .spread__cell{position:relative;background:#FBF8F1;border:1px solid var(--paper-edge);padding:6px;overflow:hidden;min-height:0;}
-.spread__cell img{position:absolute;inset:6px;width:auto;height:auto;object-fit:cover;object-position:50% 22%;}
+.spread__cell img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:50% 22%;}
 .spread__cell i{position:absolute;right:9px;bottom:6px;font-family:var(--mono);font-style:normal;font-size:9px;letter-spacing:.1em;color:rgba(244,241,234,.92);text-shadow:0 1px 6px rgba(0,0,0,.5);}
 .spread__cap{padding-top:4px;grid-column:1/-1;}
 .spread__idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--accent);}
